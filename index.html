@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f0e7">
+<title>Ufficio delle Richieste — La tua richiesta</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+:root{
+  color-scheme:light;
+  --bg:#f4f0e7; --paper:#fffdf8; --paper-2:#f8f5ed; --ink:#202a24;
+  --muted:#6d766d; --green:#245b43; --green-soft:#e0ebdf; --red:#c83c31;
+  --red-soft:#f5e3de; --gold:#bd9452; --line:#d8d4c9; --white:#fff;
+  --radius:28px; --radius-sm:18px; --shadow:0 18px 48px rgba(37,49,39,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;line-height:1.55}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.wrap{width:min(980px,calc(100% - 34px));margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.brand-mark{height:39px;width:39px;border-radius:13px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:18px;position:relative;overflow:hidden}
+.brand-mark:after{content:"";position:absolute;inset:auto 0 0;height:5px;background:var(--red)}
+.header-meta{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.flag{display:flex;width:34px;height:20px;border:1px solid #00000012;border-radius:4px;overflow:hidden}
+.flag i{flex:1}.flag i:nth-child(1){background:#278051}.flag i:nth-child(2){background:#fff}.flag i:nth-child(3){background:#cf4038}
+.hero{padding:68px 0 38px;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:26px}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--green);font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+.eyebrow:before{content:"";height:2px;width:28px;background:var(--red)}
+h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(43px,7vw,74px);line-height:.99;letter-spacing:-.045em;margin:19px 0 17px;font-weight:700}
+h1 em{font-style:normal;color:var(--red)}
+.lead{max-width:575px;color:var(--muted);font-size:16px;margin:0}
+.hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:27px}
+.btn{border:0;border-radius:999px;padding:14px 21px;font-weight:800;font-size:13px;transition:transform .18s,box-shadow .18s,background .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--green);color:#fff;box-shadow:0 8px 20px #245b4322}
+.btn-primary:hover{background:#194b35;box-shadow:0 10px 24px #245b4330}
+.btn-tonal{background:var(--green-soft);color:var(--green)}
+.btn-text{background:transparent;color:var(--green);padding-inline:13px}
+.hero-card{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:21px;box-shadow:var(--shadow);position:relative;overflow:hidden;transform:rotate(1deg)}
+.hero-card:before{content:"";height:6px;position:absolute;left:0;right:0;top:0;background:linear-gradient(90deg,var(--green) 0 33.33%,#fff 33.33% 66.66%,var(--red) 66.66%)}
+.card-kicker{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.date-stamp{font-family:'Playfair Display',serif;color:var(--red);font-size:49px;line-height:1;margin:13px 0 5px}
+.date-caption{font-size:11px;color:var(--muted);letter-spacing:.12em;font-weight:800}
+.card-divider{border:0;border-top:1px dashed var(--line);margin:17px 0}
+.card-message{font-size:14px;font-weight:700;line-height:1.45}
+.card-message small{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:6px}
+.racing-stripe{height:9px;border-radius:99px;margin:12px 0 0;background:repeating-linear-gradient(90deg,var(--ink) 0 12px,transparent 12px 20px);opacity:.12}
+.section{margin:23px 0;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,4.6vw,38px);box-shadow:var(--shadow)}
+.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:23px}
+.step{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);font-weight:800}
+h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(26px,4vw,36px);line-height:1.12;letter-spacing:-.035em;margin:7px 0}
+.sub{font-size:13px;color:var(--muted);margin:7px 0 0}
+.pill{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--green);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--paper-2)}
+.question{padding:20px 0;border-top:1px solid #e8e4da}.question:first-of-type{border-top:0}
+.question-title{font-weight:800;font-size:14px;margin-bottom:12px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.option{position:relative}.option input{position:absolute;opacity:0;pointer-events:none}
+.option label{display:flex;align-items:center;min-height:54px;padding:13px 15px;border:1px solid var(--line);border-radius:17px;background:#fffefa;color:var(--ink);font-size:13px;cursor:pointer;transition:.18s}
+.option label:hover{border-color:#9eaf9f;background:#f9fbf6}
+.option input:checked+label{background:var(--green-soft);border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);color:#173e2c}
+.option input:focus-visible+label{outline:3px solid #bd945255;outline-offset:2px}
+.note-strip{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--red-soft);border-radius:17px;color:#742e28;font-size:12px;margin:16px 0 5px}
+.note-icon{flex:0 0 28px;width:28px;height:28px;border-radius:9px;background:#fff8f4;display:grid;place-items:center;color:var(--red);font-weight:900}
+.progress-wrap{display:flex;align-items:center;gap:12px;margin-top:15px}
+.progress{height:7px;flex:1;background:#e8e4da;border-radius:20px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green) 0 68%,var(--red) 68%);border-radius:20px;transition:width .25s}
+.progress-text{font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap}
+.field{display:grid;gap:8px;margin:18px 0}.field label{font-size:12px;font-weight:800}
+input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:17px;background:#fffefa;color:var(--ink);padding:15px 16px;outline:none;transition:.2s}
+input[type=text]:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #245b4318}
+input::placeholder,textarea::placeholder{color:#96998e}textarea{min-height:125px;resize:vertical}
+.suggestions{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--paper-2);color:var(--muted);border-radius:999px;padding:9px 13px;font-size:11px;font-weight:700;transition:.18s}
+.chip:hover,.chip.active{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.counter{font-size:11px;color:var(--muted);text-align:right;margin-top:-3px}
+.checkline{display:flex;align-items:flex-start;gap:10px;color:var(--muted);font-size:12px;margin:21px 0}
+.checkline input{accent-color:var(--green);width:17px;height:17px;margin-top:2px}
+.result{display:none}.result.show{display:block;animation:rise .4s ease}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.result-score{display:flex;align-items:center;gap:18px;background:var(--green-soft);padding:20px;border-radius:20px;margin:21px 0;color:#173e2c}
+.score{font-family:'Playfair Display',serif;font-size:42px;font-weight:800;letter-spacing:-.06em;color:var(--red);white-space:nowrap}
+.result-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.result-item{background:var(--paper-2);border:1px solid var(--line);border-radius:17px;padding:15px}
+.result-item small{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;margin-bottom:6px}
+.result-item strong{font-size:12px;line-height:1.45;display:block}
+.result-actions{margin-top:20px;display:flex;gap:9px;flex-wrap:wrap}
+.footer{padding:28px 0 42px;text-align:center;color:var(--muted);font-size:11px}
+.footer strong{color:var(--green);letter-spacing:.11em}
+.footer-note{display:block;margin-top:5px;font-size:10px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:12px 17px;border-radius:999px;box-shadow:var(--shadow);transition:.25s;pointer-events:none;font-size:12px;z-index:5}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding:48px 0 28px}.hero-card{max-width:430px;transform:none}.options{grid-template-columns:1fr}.section-head{display:block}.pill{display:inline-block;margin-top:12px}.result-grid{grid-template-columns:1fr}.header-meta{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media print{body{background:#fff}.hero-actions,.result-actions,header,.footer{display:none!important}.section,.hero-card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="brand-mark">✳</div><span>Ufficio delle richieste</span></div>
+  <div class="header-meta"><span>Edizione speciale</span><span class="flag" aria-label="Итальянский флаг"><i></i><i></i><i></i></span></div>
+</header>
+<main>
+<section class="hero">
+  <div>
+    <div class="eyebrow">Benvenuti · Приём заявлений открыт</div>
+    <h1>Немного хаоса.<br><em>Много вопросов.</em></h1>
+    <p class="lead">Ciao! Заполни анкету и отправь своё официальное заявление. Комиссия рассмотрит его с итальянской эмоциональностью, бюрократической скоростью и выражением лица «дiма, забыл».</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" type="button" onclick="document.querySelector('#survey').scrollIntoView({behavior:'smooth'})">Начать · Iniziamo ↗</button>
+      <button class="btn btn-tonal" type="button" onclick="document.querySelector('#letter').scrollIntoView({behavior:'smooth'})">Сразу к письму</button>
+    </div>
+  </div>
+  <aside class="hero-card">
+    <div class="card-kicker">Archivio riservato · Досье</div>
+    <div class="date-stamp">16</div>
+    <div class="date-caption">APRILE · ДАТА НЕ СЛУЧАЙНА</div>
+    <hr class="card-divider">
+    <div class="card-message">Надеюсь, узнаешь тайну Риты.<small>Дело остаётся открытым. Следствие не торопится, но интрига держится.</small></div>
+    <div class="racing-stripe" aria-hidden="true"></div>
+  </aside>
+</section>
+
+<section class="section" id="survey">
+  <div class="section-head">
+    <div><div class="step">01 / Verifica · Проверка</div><h2>Как прошёл твой год?</h2><p class="sub">Отвечай честно. Тут не суд, но протокол уже печатается.</p></div>
+    <span class="pill">3 вопроса · 3 punti</span>
+  </div>
+  <div class="question">
+    <div class="question-title">01. Как обстояли дела с обещаниями?</div>
+    <div class="options">
+      <div class="option"><input type="radio" name="q1" id="q1a" value="3"><label for="q1a">Держал слово. Даже неожиданно для себя.</label></div>
+      <div class="option"><input type="radio" name="q1" id="q1b" value="2"><label for="q1b">Почти. Детали предлагаю забыть.</label></div>
+      <div class="option"><input type="radio" name="q1" id="q1c" value="1"><label for="q1c">Дiма, забыл. Что именно обещал?</label></div>
+      <div class="option"><input type="radio" name="q1" id="q1d" value="0"><label for="q1d">Обещания? Не знаком с этим человеком.</label></div>
+    </div>
+  </div>
+  <div class="question">
+    <div class="question-title">02. Как чаще всего решались жизненные вопросы?</div>
+    <div class="options">
+      <div class="option"><input type="radio" name="q2" id="q2a" value="3"><label for="q2a">Спокойно, логично, почти профессионально.</label></div>
+      <div class="option"><input type="radio" name="q2" id="q2b" value="2"><label for="q2b">Как будто газява вась крутая идея.</label></div>
+      <div class="option"><input type="radio" name="q2" id="q2c" value="1"><label for="q2c">Жозеппа, у нас опять интересный поворот.</label></div>
+      <div class="option"><input type="radio" name="q2" id="q2d" value="0"><label for="q2d">Look up in the sky, it's a BPLA.</label></div>
+    </div>
+  </div>
+  <div class="question">
+    <div class="question-title">03. Какой прогноз на ближайшее будущее?</div>
+    <div class="options">
+      <div class="option"><input type="radio" name="q3" id="q3a" value="3"><label for="q3a">Всё по плану. План, правда, секретный.</label></div>
+      <div class="option"><input type="radio" name="q3" id="q3b" value="2"><label for="q3b">Надеюсь, Снежана отстанет. Остальное решаемо.</label></div>
+      <div class="option"><input type="radio" name="q3" id="q3c" value="1"><label for="q3c">Надеюсь узнать тайну Риты. 16 апреля — улика.</label></div>
+      <div class="option"><input type="radio" name="q3" id="q3d" value="0"><label for="q3d">Пока без комментариев. Адвокат в пути.</label></div>
+    </div>
+  </div>
+  <div class="note-strip"><span class="note-icon">!</span><span>Отдел по понятиям сообщает: обещания лучше выполнять. Отдел по документам просит не задавать лишних вопросов.</span></div>
+  <div class="progress-wrap"><div class="progress"><span id="progressBar"></span></div><div class="progress-text" id="progressText">0 / 3</div></div>
+</section>
+
+<section class="section" id="letter">
+  <div class="section-head">
+    <div><div class="step">02 / La richiesta · Заявление</div><h2>Твоё письмо</h2><p class="sub">Пиши по существу. «Хочу всё и сразу» комиссия уже видела — дважды.</p></div>
+    <span class="pill">Modulo № 001</span>
+  </div>
+  <form id="requestForm">
+    <div class="field"><label for="name">Как к тебе обращаться?</label><input id="name" name="name" type="text" maxlength="50" placeholder="Имя или псевдоним" required></div>
+    <div class="field"><label for="wish">Главное желание</label><input id="wish" name="wish" type="text" maxlength="120" placeholder="Una cosa importante…" required></div>
+    <div class="field">
+      <label>Что ещё не помешало бы?</label>
+      <div class="suggestions" id="chips">
+        <button type="button" class="chip">Инверу желаю зачёт по истории</button>
+        <button type="button" class="chip">Чтобы Снежана отстала</button>
+        <button type="button" class="chip">Жозеппа всё разрулит</button>
+        <button type="button" class="chip">Газява вась — план утверждён</button>
+        <button type="button" class="chip">Разобраться с тайной Риты</button>
+        <button type="button" class="chip">Дiма, больше не забывай</button>
+      </div>
+    </div>
+    <div class="field"><label for="extra">Дополнительные пожелания</label><input id="extra" name="extra" type="text" placeholder="Можно перечислить через запятую"></div>
+    <div class="field"><label for="message">Пояснительная записка · La spiegazione</label><textarea id="message" name="message" maxlength="10000" placeholder="Обоснуй запрос. Убедительность приветствуется, драматизм — по желанию."></textarea><div class="counter"><span id="count">0</span> / ♾️</div></div>
+    <label class="checkline"><input type="checkbox" id="truth" required><span>Подтверждаю, что изложенные факты соответствуют действительности. Ну, хотя бы в авторской версии.</span></label>
+    <button class="btn btn-primary" type="submit">Invia · Отправить заявление ↗</button>
+    <p class="sub" style="font-size:11px;margin-top:12px">Заявка будет отправлена владельцу сайта через Formspree. Не указывай пароли и другую чувствительную информацию.</p>
+  </form>
+</section>
+
+<section class="section result" id="result" aria-live="polite">
+  <div class="step">03 / Il verdetto · Вердикт</div>
+  <h2>Pratica ricevuta. Заявление принято.</h2>
+  <p class="sub" id="hello">Документы дошли. Удивительно, но без голубиной почты.</p>
+  <div class="result-score"><div class="score" id="score">—</div><div><strong id="verdict">Вердикт готовится</strong><p class="sub" id="verdictText">Комиссия делает вид, что совещается.</p></div></div>
+  <div class="result-grid">
+    <div class="result-item"><small>Stato · Статус</small><strong>Принято к рассмотрению</strong></div>
+    <div class="result-item"><small>Tempi · Сроки</small><strong>Когда-нибудь. Не давим на бюрократию.</strong></div>
+    <div class="result-item"><small>Responsabile · Ответственный</small><strong>Жозеппа. Кто ещё?</strong></div>
+    <div class="result-item"><small>Nota · Примечание</small><strong>Инверу желаю зачёт по истории. Это уже официально.</strong></div>
+  </div>
+  <div class="result-actions">
+    <button class="btn btn-tonal" type="button" onclick="window.print()">Сохранить результат</button>
+    <button class="btn btn-text" type="button" onclick="location.reload()">Nuova richiesta · Заново</button>
+  </div>
+</section>
+</main>
+<footer class="footer"><strong>GRAZIE · ARRIVEDERCI</strong><span class="footer-note">Ufficio delle richieste · Не обещаем чудес, но принимаем заявления.</span></footer>
+</div>
+<div class="toast" id="toast">Prego. Пожелание добавлено.</div>
+<script>
+const radios = [...document.querySelectorAll('input[type="radio"]')];
+const progressBar = document.getElementById('progressBar');
+const progressText = document.getElementById('progressText');
+function updateProgress() {
+  const answered = new Set(radios.filter(r => r.checked).map(r => r.name)).size;
+  progressBar.style.width = (answered / 3 * 100) + '%';
+  progressText.textContent = `${answered} / 3`;
+}
+radios.forEach(r => r.addEventListener('change', updateProgress));
+
+const chips = [...document.querySelectorAll('.chip')];
+chips.forEach(chip => chip.addEventListener('click', () => {
+  chip.classList.toggle('active');
+  const selected = chips.filter(c => c.classList.contains('active')).map(c => c.textContent.trim());
+  document.getElementById('extra').value = selected.join(', ');
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  window.clearTimeout(window.toastTimer);
+  window.toastTimer = window.setTimeout(() => toast.classList.remove('show'), 1550);
+}));
+
+document.getElementById('message').addEventListener('input', e => {
+  document.getElementById('count').textContent = e.target.value.length;
+});
+
+// Вставь сюда endpoint своей формы Formspree, например https://formspree.io/f/abcdefgh.
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xvkrzepp';
+
+document.getElementById('requestForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const answered = new Set(radios.filter(r => r.checked).map(r => r.name)).size;
+  if (answered < 3) {
+    alert('Prima di tutto: ответь на все три вопроса. Даже Рита заполнил бы форму полностью.');
+    document.querySelector('#survey').scrollIntoView({behavior:'smooth'});
+    return;
+  }
+  if (FORMSPREE_ENDPOINT.includes('ВСТАВЬТЕ_ID_ФОРМЫ')) {
+    alert('Добавь ID своей формы Formspree в FORMSPREE_ENDPOINT — и отправка заработает.');
+    return;
+  }
+  const form = e.currentTarget;
+  const submitButton = form.querySelector('button[type="submit"]');
+  const originalText = submitButton.textContent;
+  submitButton.disabled = true;
+  submitButton.textContent = 'Invio in corso…';
+
+  const answers = {};
+  ['q1', 'q2', 'q3'].forEach((key, index) => {
+    const selected = document.querySelector(`input[name="${key}"]:checked`);
+    answers[`Ответ на вопрос ${index + 1}`] = selected ? selected.nextElementSibling.textContent.trim() : '';
+  });
+  const score = radios.filter(r => r.checked).reduce((sum, r) => sum + Number(r.value), 0);
+  const payload = {
+    name: document.getElementById('name').value.trim(),
+    wish: document.getElementById('wish').value.trim(),
+    extra: document.getElementById('extra').value.trim(),
+    message: document.getElementById('message').value.trim(),
+    ...answers,
+    score: score + '/9',
+    _subject: 'Nuova richiesta — новое письмо'
+  };
+
+  try {
+    const response = await fetch(FORMSPREE_ENDPOINT, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify(payload)
+    });
+    if (!response.ok) throw new Error('Formspree вернул ошибку отправки.');
+
+    document.getElementById('hello').textContent = `Заявление от ${payload.name} принято. Желание: «${payload.wish}».`;
+    document.getElementById('score').textContent = payload.score;
+    let verdict, verdictText;
+    if (score >= 8) {
+      verdict = 'Una persona quasi perfetta';
+      verdictText = 'Таак. Подозрительно. Надеемся, это не тщательно подготовленная легенда.';
+    } else if (score >= 5) {
+      verdict = 'Situazione sotto controllo';
+      verdictText = 'Нормалды. По крайней мере, так написано в официальной версии.';
+    } else {
+      verdict = 'Serve un piccolo miracolo';
+      verdictText = 'Нуждается в небольшом чуде может зачет? Дiма, забыла? Комиссия тоже, но это не оправдание.';
+    }
+    document.getElementById('verdict').textContent = verdict;
+    document.getElementById('verdictText').textContent = verdictText;
+    document.getElementById('result').classList.add('show');
+    document.getElementById('result').scrollIntoView({behavior:'smooth', block:'start'});
+    form.reset();
+    chips.forEach(chip => chip.classList.remove('active'));
+    document.getElementById('count').textContent = '0';
+    updateProgress();
+  } catch (error) {
+    alert('Не удалось отправить заявление. Проверь интернет и настроение, затем попробуй ещё раз.');
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = originalText;
+  }
+});
+</script>
+</body>
+</html>
