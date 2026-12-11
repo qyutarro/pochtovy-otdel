@@ -24,6 +24,10 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;pa
 .brand-mark{height:39px;width:39px;border-radius:13px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:18px;position:relative;overflow:hidden}
 .brand-mark:after{content:"";position:absolute;inset:auto 0 0;height:5px;background:var(--red)}
 .header-meta{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+#languageSelect{border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--green);padding:8px 12px;font:700 12px 'DM Sans',sans-serif;cursor:pointer;letter-spacing:0}
+#languageSelect:focus-visible{outline:3px solid #bd945255;outline-offset:2px}
+#languageSelect{border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--green);padding:8px 12px;font:700 12px 'DM Sans',sans-serif;cursor:pointer;letter-spacing:0}
+#languageSelect:focus-visible{outline:3px solid #bd945255;outline-offset:2px}
 .flag{display:flex;width:34px;height:20px;border:1px solid #00000012;border-radius:4px;overflow:hidden}
 .flag i{flex:1}.flag i:nth-child(1){background:#278051}.flag i:nth-child(2){background:#fff}.flag i:nth-child(3){background:#cf4038}
 .hero{padding:68px 0 38px;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:26px}
@@ -92,7 +96,7 @@ input::placeholder,textarea::placeholder{color:#96998e}textarea{min-height:125px
 .footer-note{display:block;margin-top:5px;font-size:10px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:12px 17px;border-radius:999px;box-shadow:var(--shadow);transition:.25s;pointer-events:none;font-size:12px;z-index:5}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:700px){.hero{grid-template-columns:1fr;padding:48px 0 28px}.hero-card{max-width:430px;transform:none}.options{grid-template-columns:1fr}.section-head{display:block}.pill{display:inline-block;margin-top:12px}.result-grid{grid-template-columns:1fr}.header-meta{font-size:9px}}
+@media(max-width:700px){header{align-items:flex-start}.header-meta{gap:7px}#languageSelect{padding:7px 9px}.hero{grid-template-columns:1fr;padding:48px 0 28px}.hero-card{max-width:430px;transform:none}.options{grid-template-columns:1fr}.section-head{display:block}.pill{display:inline-block;margin-top:12px}.result-grid{grid-template-columns:1fr}.header-meta{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media print{body{background:#fff}.hero-actions,.result-actions,header,.footer{display:none!important}.section,.hero-card{box-shadow:none;break-inside:avoid}}
 </style>
@@ -101,113 +105,136 @@ input::placeholder,textarea::placeholder{color:#96998e}textarea{min-height:125px
 <div class="wrap">
 <header>
   <div class="brand"><div class="brand-mark">✳</div><span>Ufficio delle richieste</span></div>
-  <div class="header-meta"><span>Edizione speciale</span><span class="flag" aria-label="Итальянский флаг"><i></i><i></i><i></i></span></div>
+  <div class="header-meta"><label for="languageSelect" data-i18n="languageLabel">Язык</label><select id="languageSelect" aria-label="Language"><option value="ru">Русский</option><option value="en">English</option><option value="it">Italiano</option></select><span class="flag" aria-hidden="true"><i></i><i></i><i></i></span></div>
 </header>
 <main>
 <section class="hero">
   <div>
-    <div class="eyebrow">Benvenuti · Приём заявлений открыт</div>
-    <h1>Немного хаоса.<br><em>Много вопросов.</em></h1>
-    <p class="lead">Ciao! Заполни анкету и отправь своё официальное заявление. Комиссия рассмотрит его с итальянской эмоциональностью, бюрократической скоростью и выражением лица «дiма, забыл».</p>
+    <div class="eyebrow" data-i18n="eyebrow">Benvenuti · Приём заявлений открыт</div>
+    <h1 data-i18n="heroTitle">Немного хаоса.<br><em>Много вопросов.</em></h1>
+    <p class="lead" data-i18n="lead">Ciao! Заполни анкету и отправь своё официальное заявление. Комиссия рассмотрит его с итальянской эмоциональностью, бюрократической скоростью и выражением лица «дiма, забыл».</p>
     <div class="hero-actions">
-      <button class="btn btn-primary" type="button" onclick="document.querySelector('#survey').scrollIntoView({behavior:'smooth'})">Начать · Iniziamo ↗</button>
-      <button class="btn btn-tonal" type="button" onclick="document.querySelector('#letter').scrollIntoView({behavior:'smooth'})">Сразу к письму</button>
+      <button class="btn btn-primary" type="button" onclick="document.querySelector('#survey').scrollIntoView({behavior:'smooth'})" data-i18n="startButton">Начать · Iniziamo ↗</button>
+      <button class="btn btn-tonal" type="button" onclick="document.querySelector('#letter').scrollIntoView({behavior:'smooth'})" data-i18n="letterButton">Сразу к письму</button>
     </div>
   </div>
   <aside class="hero-card">
     <div class="card-kicker">Archivio riservato · Досье</div>
     <div class="date-stamp">16</div>
-    <div class="date-caption">APRILE · ДАТА НЕ СЛУЧАЙНА</div>
+    <div class="date-caption" data-i18n="dateCaption">APRILE · ДАТА НЕ СЛУЧАЙНА</div>
     <hr class="card-divider">
-    <div class="card-message">Надеюсь, узнаешь тайну Риты.<small>Дело остаётся открытым. Следствие не торопится, но интрига держится.</small></div>
+    <div class="card-message"><span data-i18n="cardMessage">Надеюсь, узнаешь тайну Риты.</span><small data-i18n="cardSmall">Дело остаётся открытым. Следствие не торопится, но интрига держится.</small></div>
     <div class="racing-stripe" aria-hidden="true"></div>
   </aside>
 </section>
 
 <section class="section" id="survey">
   <div class="section-head">
-    <div><div class="step">01 / Verifica · Проверка</div><h2>Как прошёл твой год?</h2><p class="sub">Отвечай честно. Тут не суд, но протокол уже печатается.</p></div>
-    <span class="pill">3 вопроса · 3 punti</span>
+    <div><div class="step" data-i18n="surveyStep">01 / Verifica · Проверка</div><h2 data-i18n="surveyTitle">Как прошёл твой год?</h2><p class="sub" data-i18n="surveySub">Отвечай честно. Тут не суд, но протокол уже печатается.</p></div>
+    <span class="pill" data-i18n="surveyPill">3 вопроса · 3 punti</span>
   </div>
   <div class="question">
-    <div class="question-title">01. Как обстояли дела с обещаниями?</div>
+    <div class="question-title" data-i18n="q1Title">01. Как обстояли дела с обещаниями?</div>
     <div class="options">
-      <div class="option"><input type="radio" name="q1" id="q1a" value="3"><label for="q1a">Держал слово. Даже неожиданно для себя.</label></div>
-      <div class="option"><input type="radio" name="q1" id="q1b" value="2"><label for="q1b">Почти. Детали предлагаю забыть.</label></div>
-      <div class="option"><input type="radio" name="q1" id="q1c" value="1"><label for="q1c">Дiма, забыл. Что именно обещал?</label></div>
-      <div class="option"><input type="radio" name="q1" id="q1d" value="0"><label for="q1d">Обещания? Не знаком с этим человеком.</label></div>
+      <div class="option"><input type="radio" name="q1" id="q1a" value="3"><label for="q1a" data-i18n="option1">Держал слово. Даже неожиданно для себя.</label></div>
+      <div class="option"><input type="radio" name="q1" id="q1b" value="2"><label for="q1b" data-i18n="option2">Почти. Детали предлагаю забыть.</label></div>
+      <div class="option"><input type="radio" name="q1" id="q1c" value="1"><label for="q1c" data-i18n="option3">Дiма, забыл. Что именно обещал?</label></div>
+      <div class="option"><input type="radio" name="q1" id="q1d" value="0"><label for="q1d" data-i18n="option4">Обещания? Не знаком с этим человеком.</label></div>
     </div>
   </div>
   <div class="question">
-    <div class="question-title">02. Как чаще всего решались жизненные вопросы?</div>
+    <div class="question-title" data-i18n="q2Title">02. Как чаще всего решались жизненные вопросы?</div>
     <div class="options">
-      <div class="option"><input type="radio" name="q2" id="q2a" value="3"><label for="q2a">Спокойно, логично, почти профессионально.</label></div>
-      <div class="option"><input type="radio" name="q2" id="q2b" value="2"><label for="q2b">Как будто газява вась крутая идея.</label></div>
-      <div class="option"><input type="radio" name="q2" id="q2c" value="1"><label for="q2c">Жозеппа, у нас опять интересный поворот.</label></div>
-      <div class="option"><input type="radio" name="q2" id="q2d" value="0"><label for="q2d">Look up in the sky, it's a BPLA.</label></div>
+      <div class="option"><input type="radio" name="q2" id="q2a" value="3"><label for="q2a" data-i18n="option5">Спокойно, логично, почти профессионально.</label></div>
+      <div class="option"><input type="radio" name="q2" id="q2b" value="2"><label for="q2b" data-i18n="option6">Как будто газява вась крутая идея.</label></div>
+      <div class="option"><input type="radio" name="q2" id="q2c" value="1"><label for="q2c" data-i18n="option7">Жозеппа, у нас опять интересный поворот.</label></div>
+      <div class="option"><input type="radio" name="q2" id="q2d" value="0"><label for="q2d" data-i18n="option8">Look up in the sky, it's a BPLA.</label></div>
     </div>
   </div>
   <div class="question">
-    <div class="question-title">03. Какой прогноз на ближайшее будущее?</div>
+    <div class="question-title" data-i18n="q3Title">03. Какой прогноз на ближайшее будущее?</div>
     <div class="options">
-      <div class="option"><input type="radio" name="q3" id="q3a" value="3"><label for="q3a">Всё по плану. План, правда, секретный.</label></div>
-      <div class="option"><input type="radio" name="q3" id="q3b" value="2"><label for="q3b">Надеюсь, Снежана отстанет. Остальное решаемо.</label></div>
-      <div class="option"><input type="radio" name="q3" id="q3c" value="1"><label for="q3c">Надеюсь узнать тайну Риты. 16 апреля — улика.</label></div>
-      <div class="option"><input type="radio" name="q3" id="q3d" value="0"><label for="q3d">Пока без комментариев. Адвокат в пути.</label></div>
+      <div class="option"><input type="radio" name="q3" id="q3a" value="3"><label for="q3a" data-i18n="option9">Всё по плану. План, правда, секретный.</label></div>
+      <div class="option"><input type="radio" name="q3" id="q3b" value="2"><label for="q3b" data-i18n="option10">Надеюсь, Снежана отстанет. Остальное решаемо.</label></div>
+      <div class="option"><input type="radio" name="q3" id="q3c" value="1"><label for="q3c" data-i18n="option11">Надеюсь узнать тайну Риты. 16 апреля — улика.</label></div>
+      <div class="option"><input type="radio" name="q3" id="q3d" value="0"><label for="q3d" data-i18n="option12">Пока без комментариев. Адвокат в пути.</label></div>
     </div>
   </div>
-  <div class="note-strip"><span class="note-icon">!</span><span>Отдел по понятиям сообщает: обещания лучше выполнять. Отдел по документам просит не задавать лишних вопросов.</span></div>
+  <div class="note-strip"><span class="note-icon">!</span><span data-i18n="noteStrip">Отдел по понятиям сообщает: обещания лучше выполнять. Отдел по документам просит не задавать лишних вопросов.</span></div>
   <div class="progress-wrap"><div class="progress"><span id="progressBar"></span></div><div class="progress-text" id="progressText">0 / 3</div></div>
 </section>
 
 <section class="section" id="letter">
   <div class="section-head">
-    <div><div class="step">02 / La richiesta · Заявление</div><h2>Твоё письмо</h2><p class="sub">Пиши по существу. «Хочу всё и сразу» комиссия уже видела — дважды.</p></div>
-    <span class="pill">Modulo № 001</span>
+    <div><div class="step" data-i18n="letterStep">02 / La richiesta · Заявление</div><h2 data-i18n="letterTitle">Твоё письмо</h2><p class="sub" data-i18n="letterSub">Пиши по существу. «Хочу всё и сразу» комиссия уже видела — дважды.</p></div>
+    <span class="pill" data-i18n="modulePill">Modulo № 001</span>
   </div>
   <form id="requestForm">
-    <div class="field"><label for="name">Как к тебе обращаться?</label><input id="name" name="name" type="text" maxlength="50" placeholder="Имя или псевдоним" required></div>
-    <div class="field"><label for="wish">Главное желание</label><input id="wish" name="wish" type="text" maxlength="120" placeholder="Una cosa importante…" required></div>
+    <div class="field"><label for="name" data-i18n="nameLabel">Как к тебе обращаться?</label><input id="name" name="name" type="text" maxlength="50" placeholder="Имя или псевдоним" data-i18n-placeholder="namePlaceholder" required></div>
+    <div class="field"><label for="wish" data-i18n="wishLabel">Главное желание</label><input id="wish" name="wish" type="text" maxlength="120" placeholder="Una cosa importante…" data-i18n-placeholder="wishPlaceholder" required></div>
     <div class="field">
-      <label>Что ещё не помешало бы?</label>
+      <label data-i18n="chipsLabel">Что ещё не помешало бы?</label>
       <div class="suggestions" id="chips">
-        <button type="button" class="chip">Инверу желаю зачёт по истории</button>
-        <button type="button" class="chip">Чтобы Снежана отстала</button>
-        <button type="button" class="chip">Жозеппа всё разрулит</button>
-        <button type="button" class="chip">Газява вась — план утверждён</button>
-        <button type="button" class="chip">Разобраться с тайной Риты</button>
-        <button type="button" class="chip">Дiма, больше не забывай</button>
+        <button type="button" class="chip" data-i18n="chip1">Инверу желаю зачёт по истории</button>
+        <button type="button" class="chip" data-i18n="chip2">Чтобы Снежана отстала</button>
+        <button type="button" class="chip" data-i18n="chip3">Жозеппа всё разрулит</button>
+        <button type="button" class="chip" data-i18n="chip4">Газява вась — план утверждён</button>
+        <button type="button" class="chip" data-i18n="chip5">Разобраться с тайной Риты</button>
+        <button type="button" class="chip" data-i18n="chip6">Дiма, больше не забывай</button>
       </div>
     </div>
-    <div class="field"><label for="extra">Дополнительные пожелания</label><input id="extra" name="extra" type="text" placeholder="Можно перечислить через запятую"></div>
-    <div class="field"><label for="message">Пояснительная записка · La spiegazione</label><textarea id="message" name="message" maxlength="10000" placeholder="Обоснуй запрос. Убедительность приветствуется, драматизм — по желанию."></textarea><div class="counter"><span id="count">0</span> / ♾️</div></div>
-    <label class="checkline"><input type="checkbox" id="truth" required><span>Подтверждаю, что изложенные факты соответствуют действительности. Ну, хотя бы в авторской версии.</span></label>
-    <button class="btn btn-primary" type="submit">Invia · Отправить заявление ↗</button>
-    <p class="sub" style="font-size:11px;margin-top:12px">Заявка будет отправлена владельцу сайта через Formspree. Не указывай пароли и другую чувствительную информацию.</p>
+    <div class="field"><label for="extra" data-i18n="extraLabel">Дополнительные пожелания</label><input id="extra" name="extra" type="text" placeholder="Можно перечислить через запятую" data-i18n-placeholder="extraPlaceholder"></div>
+    <div class="field"><label for="message" data-i18n="messageLabel">Пояснительная записка · La spiegazione</label><textarea id="message" name="message" maxlength="10000" placeholder="Обоснуй запрос. Убедительность приветствуется, драматизм — по желанию." data-i18n-placeholder="messagePlaceholder"></textarea><div class="counter"><span id="count">0</span> / ♾️</div></div>
+    <label class="checkline"><input type="checkbox" id="truth" required><span data-i18n="truthLabel">Подтверждаю, что изложенные факты соответствуют действительности. Ну, хотя бы в авторской версии.</span></label>
+    <button class="btn btn-primary" type="submit" data-i18n="submitButton">Invia · Отправить заявление ↗</button>
+    <p class="sub" style="font-size:11px;margin-top:12px" data-i18n="privacyNote">Заявка будет отправлена владельцу сайта через Formspree. Не указывай пароли и другую чувствительную информацию.</p>
   </form>
 </section>
 
 <section class="section result" id="result" aria-live="polite">
-  <div class="step">03 / Il verdetto · Вердикт</div>
-  <h2>Pratica ricevuta. Заявление принято.</h2>
-  <p class="sub" id="hello">Документы дошли. Удивительно, но без голубиной почты.</p>
+  <div class="step" data-i18n="resultStep">03 / Il verdetto · Вердикт</div>
+  <h2 data-i18n="resultTitle">Pratica ricevuta. Заявление принято.</h2>
+  <p class="sub" id="hello" data-i18n="helloDefault">Документы дошли. Удивительно, но без голубиной почты.</p>
   <div class="result-score"><div class="score" id="score">—</div><div><strong id="verdict">Вердикт готовится</strong><p class="sub" id="verdictText">Комиссия делает вид, что совещается.</p></div></div>
   <div class="result-grid">
-    <div class="result-item"><small>Stato · Статус</small><strong>Принято к рассмотрению</strong></div>
-    <div class="result-item"><small>Tempi · Сроки</small><strong>Когда-нибудь. Не давим на бюрократию.</strong></div>
-    <div class="result-item"><small>Responsabile · Ответственный</small><strong>Жозеппа. Кто ещё?</strong></div>
-    <div class="result-item"><small>Nota · Примечание</small><strong>Инверу желаю зачёт по истории. Это уже официально.</strong></div>
+    <div class="result-item"><small data-i18n="statusLabel">Stato · Статус</small><strong data-i18n="statusValue">Принято к рассмотрению</strong></div>
+    <div class="result-item"><small data-i18n="timeLabel">Tempi · Сроки</small><strong data-i18n="timeValue">Когда-нибудь. Не давим на бюрократию.</strong></div>
+    <div class="result-item"><small data-i18n="responsibleLabel">Responsabile · Ответственный</small><strong data-i18n="responsibleValue">Жозеппа. Кто ещё?</strong></div>
+    <div class="result-item"><small data-i18n="noteLabel">Nota · Примечание</small><strong data-i18n="noteValue">Инверу желаю зачёт по истории. Это уже официально.</strong></div>
   </div>
   <div class="result-actions">
-    <button class="btn btn-tonal" type="button" onclick="window.print()">Сохранить результат</button>
-    <button class="btn btn-text" type="button" onclick="location.reload()">Nuova richiesta · Заново</button>
+    <button class="btn btn-tonal" type="button" onclick="window.print()" data-i18n="saveButton">Сохранить результат</button>
+    <button class="btn btn-text" type="button" onclick="location.reload()" data-i18n="newButton">Nuova richiesta · Заново</button>
   </div>
 </section>
 </main>
-<footer class="footer"><strong>GRAZIE · ARRIVEDERCI</strong><span class="footer-note">Ufficio delle richieste · Не обещаем чудес, но принимаем заявления.</span></footer>
+<footer class="footer"><strong data-i18n="footerTitle">GRAZIE · ARRIVEDERCI</strong><span class="footer-note" data-i18n="footerNote">Ufficio delle richieste · Не обещаем чудес, но принимаем заявления.</span></footer>
 </div>
-<div class="toast" id="toast">Prego. Пожелание добавлено.</div>
+<div class="toast" id="toast" data-i18n="toast">Prego. Пожелание добавлено.</div>
 <script>
+
+const translations = {"ru": {"languageLabel": "Язык", "eyebrow": "Benvenuti · Приём заявлений открыт", "heroTitle": "Немного хаоса.<br><em>Много вопросов.</em>", "lead": "Ciao! Заполни анкету и отправь своё официальное заявление. Комиссия рассмотрит его с итальянской эмоциональностью, бюрократической скоростью и выражением лица «дiма, забыл».", "startButton": "Начать · Iniziamo ↗", "letterButton": "Сразу к письму", "cardKicker": "Archivio riservato · Досье", "dateCaption": "APRILE · ДАТА НЕ СЛУЧАЙНА", "cardMessage": "Надеюсь, узнаешь тайну Риты.", "cardSmall": "Дело остаётся открытым. Следствие не торопится, но интрига держится.", "surveyStep": "01 / Verifica · Проверка", "surveyTitle": "Как прошёл твой год?", "surveySub": "Отвечай честно. Тут не суд, но протокол уже печатается.", "surveyPill": "3 вопроса · 3 punti", "q1Title": "01. Как обстояли дела с обещаниями?", "q2Title": "02. Как чаще всего решались жизненные вопросы?", "q3Title": "03. Какой прогноз на ближайшее будущее?", "option1": "Держал слово. Даже неожиданно для себя.", "option2": "Почти. Детали предлагаю забыть.", "option3": "Дiма, забыл. Что именно обещал?", "option4": "Обещания? Не знаком с этим человеком.", "option5": "Спокойно, логично, почти профессионально.", "option6": "Как будто газява вась крутая идея.", "option7": "Жозеппа, у нас опять интересный поворот.", "option8": "Look up in the sky, it's a BPLA.", "option9": "Всё по плану. План, правда, секретный.", "option10": "Надеюсь, Снежана отстанет. Остальное решаемо.", "option11": "Надеюсь узнать тайну Риты. 16 апреля — улика.", "option12": "Пока без комментариев. Адвокат в пути.", "noteStrip": "Отдел по понятиям сообщает: обещания лучше выполнять. Отдел по документам просит не задавать лишних вопросов.", "letterStep": "02 / La richiesta · Заявление", "letterTitle": "Твоё письмо", "letterSub": "Пиши по существу. «Хочу всё и сразу» комиссия уже видела — дважды.", "modulePill": "Modulo № 001", "nameLabel": "Как к тебе обращаться?", "namePlaceholder": "Имя или псевдоним", "wishLabel": "Главное желание", "wishPlaceholder": "Una cosa importante…", "chipsLabel": "Что ещё не помешало бы?", "chip1": "Инверу желаю зачёт по истории", "chip2": "Чтобы Снежана отстала", "chip3": "Жозеппа всё разрулит", "chip4": "Газява вась — план утверждён", "chip5": "Разобраться с тайной Риты", "chip6": "Дiма, больше не забывай", "extraLabel": "Дополнительные пожелания", "extraPlaceholder": "Можно перечислить через запятую", "messageLabel": "Пояснительная записка · La spiegazione", "messagePlaceholder": "Обоснуй запрос. Убедительность приветствуется, драматизм — по желанию.", "truthLabel": "Подтверждаю, что изложенные факты соответствуют действительности. Ну, хотя бы в авторской версии.", "submitButton": "Invia · Отправить заявление ↗", "privacyNote": "Заявка будет отправлена владельцу сайта через Formspree. Не указывай пароли и другую чувствительную информацию.", "resultStep": "03 / Il verdetto · Вердикт", "resultTitle": "Pratica ricevuta. Заявление принято.", "helloDefault": "Документы дошли. Удивительно, но без голубиной почты.", "statusLabel": "Stato · Статус", "statusValue": "Принято к рассмотрению", "timeLabel": "Tempi · Сроки", "timeValue": "Когда-нибудь. Не давим на бюрократию.", "responsibleLabel": "Responsabile · Ответственный", "responsibleValue": "Жозеппа. Кто ещё?", "noteLabel": "Nota · Примечание", "noteValue": "Инверу желаю зачёт по истории. Это уже официально.", "saveButton": "Сохранить результат", "newButton": "Nuova richiesta · Заново", "footerTitle": "GRAZIE · ARRIVEDERCI", "footerNote": "Ufficio delle richieste · Не обещаем чудес, но принимаем заявления.", "toast": "Prego. Пожелание добавлено.", "incomplete": "Сначала ответь на все три вопроса. Даже Рита заполнил бы форму полностью.", "loading": "Отправляем…", "placeholderEndpoint": "Добавь ID своей формы Formspree в FORMSPREE_ENDPOINT — и отправка заработает.", "verdict1": "Почти идеальный человек", "verdictText1": "Таак. Подозрительно. Надеемся, это не тщательно подготовленная легенда.", "verdict2": "Ситуация под контролем", "verdictText2": "Нормалды. По крайней мере, так написано в официальной версии.", "verdict3": "Нужно небольшое чудо", "verdictText3": "Нуждается в небольшом чуде. Может, зачёт? Дiма, забыла? Комиссия тоже, но это не оправдание.", "sendError": "Не удалось отправить заявление. Проверь интернет и попробуй ещё раз."}, "en": {"languageLabel": "Language", "eyebrow": "Benvenuti · Applications are open", "heroTitle": "A little chaos.<br><em>A lot of questions.</em>", "lead": "Ciao! Fill out the form and submit your official request. The committee will review it with Italian emotion, bureaucratic speed, and the face of someone saying, “Dima, I forgot.”", "startButton": "Start · Iniziamo ↗", "letterButton": "Go to the letter", "cardKicker": "Archivio riservato · Classified file", "dateCaption": "APRILE · THE DATE IS NOT RANDOM", "cardMessage": "Hope you uncover Rita’s secret.", "cardSmall": "The case remains open. The investigation is in no hurry, but the mystery lives on.", "surveyStep": "01 / Verifica · Check-in", "surveyTitle": "How was your year?", "surveySub": "Answer honestly. This is not a court, but the minutes are already being typed.", "surveyPill": "3 questions · 3 points", "q1Title": "01. How did you handle your promises?", "q2Title": "02. How did you usually solve life’s problems?", "q3Title": "03. What’s your forecast for the near future?", "option1": "Kept my word. Even surprised myself.", "option2": "Almost. Let’s forget the details.", "option3": "Dima, I forgot. What did I promise?", "option4": "Promises? Never heard of them.", "option5": "Calmly, logically, almost professionally.", "option6": "Like, “Gazyava, Vasya, brilliant idea.”", "option7": "Joseppa, here comes another plot twist.", "option8": "Look up in the sky, it’s a BPLA.", "option9": "Everything is according to plan. The plan is classified.", "option10": "Hope Snezhana gives me a break. The rest is manageable.", "option11": "Hope to uncover Rita’s secret. April 16 is a clue.", "option12": "No comment for now. My lawyer is on the way.", "noteStrip": "The department of street wisdom says promises should be kept. The paperwork department asks you not to ask unnecessary questions.", "letterStep": "02 / La richiesta · The request", "letterTitle": "Your letter", "letterSub": "Keep it relevant. The committee has seen “I want everything, right now” twice already.", "modulePill": "Form No. 001", "nameLabel": "What should we call you?", "namePlaceholder": "Name or nickname", "wishLabel": "Your main wish", "wishPlaceholder": "One important thing…", "chipsLabel": "What else would be nice?", "chip1": "Inveru deserves a history exam pass", "chip2": "For Snezhana to leave me alone", "chip3": "Joseppa will sort it all out", "chip4": "Gazyava Vasya — plan approved", "chip5": "Solve the mystery of Rita", "chip6": "Dima, try not to forget again", "extraLabel": "Additional wishes", "extraPlaceholder": "You can separate items with commas", "messageLabel": "Statement · La spiegazione", "messagePlaceholder": "Explain your request. Persuasion is welcome; drama is optional.", "truthLabel": "I confirm that the facts above are accurate. Well, at least in my version of events.", "submitButton": "Invia · Submit request ↗", "privacyNote": "Your request will be sent to the site owner via Formspree. Do not include passwords or other sensitive information.", "resultStep": "03 / Il verdetto · The verdict", "resultTitle": "Pratica ricevuta. Request accepted.", "helloDefault": "The documents arrived. Surprisingly, no carrier pigeon was needed.", "statusLabel": "Stato · Status", "statusValue": "Accepted for review", "timeLabel": "Tempi · Timeline", "timeValue": "Someday. Let’s not rush the bureaucracy.", "responsibleLabel": "Responsabile · In charge", "responsibleValue": "Joseppa. Who else?", "noteLabel": "Nota · Note", "noteValue": "Inveru deserves a history exam pass. It is official now.", "saveButton": "Save result", "newButton": "Nuova richiesta · Start over", "footerTitle": "GRAZIE · ARRIVEDERCI", "footerNote": "Ufficio delle richieste · We promise no miracles, but we accept applications.", "toast": "Prego. Wish added.", "incomplete": "First, answer all three questions. Even Rita would have completed the whole form.", "loading": "Sending…", "placeholderEndpoint": "Add your Formspree form ID to FORMSPREE_ENDPOINT to enable submissions.", "verdict1": "Almost a perfect person", "verdictText1": "Hmm. Suspicious. We hope this is not a carefully prepared cover story.", "verdict2": "Situation under control", "verdictText2": "Not bad. At least, that is what the official version says.", "verdict3": "A small miracle is needed", "verdictText3": "Could use a small miracle. Maybe a passing grade? Dima, forgot again? The committee did too, but that is no excuse.", "sendError": "Could not send the request. Check your connection and try again."}, "it": {"languageLabel": "Lingua", "eyebrow": "Benvenuti · Le richieste sono aperte", "heroTitle": "Un po’ di caos.<br><em>Tante domande.</em>", "lead": "Ciao! Compila il modulo e invia la tua richiesta ufficiale. La commissione la esaminerà con emozione italiana, velocità burocratica e l’espressione di chi dice: «Dima, ho dimenticato».", "startButton": "Inizia · Iniziamo ↗", "letterButton": "Vai alla lettera", "cardKicker": "Archivio riservato · Fascicolo", "dateCaption": "APRILE · LA DATA NON È CASUALE", "cardMessage": "Spero che scoprirai il segreto di Rita.", "cardSmall": "Il caso è ancora aperto. Le indagini non hanno fretta, ma il mistero continua.", "surveyStep": "01 / Verifica · Controllo", "surveyTitle": "Com’è andato il tuo anno?", "surveySub": "Rispondi sinceramente. Non è un tribunale, ma il verbale è già in stampa.", "surveyPill": "3 domande · 3 punti", "q1Title": "01. Come sono andate le promesse?", "q2Title": "02. Come hai risolto più spesso i problemi della vita?", "q3Title": "03. Quali sono le previsioni per il prossimo futuro?", "option1": "Ho mantenuto la parola. Sorprendente anche per me.", "option2": "Quasi. Meglio dimenticare i dettagli.", "option3": "Dima, ho dimenticato. Cosa avevo promesso?", "option4": "Promesse? Non conosco questa persona.", "option5": "Con calma, logica e quasi professionalità.", "option6": "Tipo: «Gazyava, Vasya, che idea fantastica».", "option7": "Joseppa, ecco un altro colpo di scena.", "option8": "Look up in the sky, it’s a BPLA.", "option9": "Tutto secondo i piani. Il piano è segreto.", "option10": "Spero che Snezhana mi lasci in pace. Il resto si risolve.", "option11": "Spero di scoprire il segreto di Rita. Il 16 aprile è un indizio.", "option12": "Nessun commento. L’avvocato sta arrivando.", "noteStrip": "L’ufficio del buon senso ricorda: è meglio mantenere le promesse. L’ufficio documenti chiede di non fare troppe domande.", "letterStep": "02 / La richiesta · Domanda", "letterTitle": "La tua lettera", "letterSub": "Vai al punto. La commissione ha già visto due volte «voglio tutto e subito».", "modulePill": "Modulo n. 001", "nameLabel": "Come dobbiamo chiamarti?", "namePlaceholder": "Nome o pseudonimo", "wishLabel": "Il desiderio principale", "wishPlaceholder": "Una cosa importante…", "chipsLabel": "Cos’altro non guasterebbe?", "chip1": "Auguro a Inveru di superare storia", "chip2": "Che Snezhana mi lasci in pace", "chip3": "Joseppa risolverà tutto", "chip4": "Gazyava Vasya — piano approvato", "chip5": "Scoprire il segreto di Rita", "chip6": "Dima, non dimenticare più", "extraLabel": "Desideri aggiuntivi", "extraPlaceholder": "Puoi separarli con una virgola", "messageLabel": "Nota esplicativa · La spiegazione", "messagePlaceholder": "Spiega la richiesta. La persuasione è gradita, il dramma è facoltativo.", "truthLabel": "Confermo che i fatti riportati sono veri. Beh, almeno nella mia versione.", "submitButton": "Invia · Invia richiesta ↗", "privacyNote": "La richiesta sarà inviata al proprietario del sito tramite Formspree. Non inserire password o altre informazioni sensibili.", "resultStep": "03 / Il verdetto · Esito", "resultTitle": "Pratica ricevuta. Richiesta accettata.", "helloDefault": "I documenti sono arrivati. Incredibile, senza piccioni viaggiatori.", "statusLabel": "Stato · Stato", "statusValue": "Accettata per la valutazione", "timeLabel": "Tempi · Tempistiche", "timeValue": "Un giorno. Non mettiamo fretta alla burocrazia.", "responsibleLabel": "Responsabile · Incaricato", "responsibleValue": "Joseppa. Chi altri?", "noteLabel": "Nota · Nota", "noteValue": "Auguro a Inveru di superare storia. Ora è ufficiale.", "saveButton": "Salva il risultato", "newButton": "Nuova richiesta · Ricomincia", "footerTitle": "GRAZIE · ARRIVEDERCI", "footerNote": "Ufficio delle richieste · Non promettiamo miracoli, ma accettiamo le richieste.", "toast": "Prego. Desiderio aggiunto.", "incomplete": "Prima rispondi a tutte e tre le domande. Anche Rita avrebbe completato il modulo.", "loading": "Invio in corso…", "placeholderEndpoint": "Inserisci l’ID del modulo Formspree in FORMSPREE_ENDPOINT per attivare l’invio.", "verdict1": "Una persona quasi perfetta", "verdictText1": "Mmm. Sospetto. Speriamo che non sia una storia preparata nei minimi dettagli.", "verdict2": "Situazione sotto controllo", "verdictText2": "Non male. Almeno, così dice la versione ufficiale.", "verdict3": "Serve un piccolo miracolo", "verdictText3": "Serve un piccolo miracolo. Magari un esame superato? Dima, hai dimenticato? Anche la commissione, ma non è una scusa.", "sendError": "Impossibile inviare la richiesta. Controlla la connessione e riprova."}};
+let currentLang = localStorage.getItem('pochtovyLang') || 'ru';
+function tr(key, vars={}) {
+  let value = translations[currentLang]?.[key] ?? translations.ru[key] ?? key;
+  return value.replace(/\{(\w+)\}/g, (_, name) => vars[name] ?? '');
+}
+function applyLanguage(lang) {
+  currentLang = ['ru','en','it'].includes(lang) ? lang : 'ru';
+  localStorage.setItem('pochtovyLang', currentLang);
+  document.documentElement.lang = currentLang;
+  document.title = currentLang === 'en' ? 'Request Office — Your request' : 'Ufficio delle Richieste — La tua richiesta';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const value = tr(el.dataset.i18n);
+    if (el.dataset.i18n === 'heroTitle') el.innerHTML = value;
+    else el.textContent = value;
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => el.placeholder = tr(el.dataset.i18nPlaceholder));
+  document.getElementById('languageSelect').value = currentLang;
+  updateProgress();
+}
+document.getElementById('languageSelect').addEventListener('change', e => applyLanguage(e.target.value));
+
 const radios = [...document.querySelectorAll('input[type="radio"]')];
 const progressBar = document.getElementById('progressBar');
 const progressText = document.getElementById('progressText');
@@ -240,19 +267,19 @@ document.getElementById('requestForm').addEventListener('submit', async e => {
   e.preventDefault();
   const answered = new Set(radios.filter(r => r.checked).map(r => r.name)).size;
   if (answered < 3) {
-    alert('Prima di tutto: ответь на все три вопроса. Даже Рита заполнил бы форму полностью.');
+    alert(tr('incomplete'));
     document.querySelector('#survey').scrollIntoView({behavior:'smooth'});
     return;
   }
   if (FORMSPREE_ENDPOINT.includes('ВСТАВЬТЕ_ID_ФОРМЫ')) {
-    alert('Добавь ID своей формы Formspree в FORMSPREE_ENDPOINT — и отправка заработает.');
+    alert(tr('placeholderEndpoint'));
     return;
   }
   const form = e.currentTarget;
   const submitButton = form.querySelector('button[type="submit"]');
-  const originalText = submitButton.textContent;
+  const originalText = tr('submitButton');
   submitButton.disabled = true;
-  submitButton.textContent = 'Invio in corso…';
+  submitButton.textContent = tr('loading');
 
   const answers = {};
   ['q1', 'q2', 'q3'].forEach((key, index) => {
@@ -278,18 +305,18 @@ document.getElementById('requestForm').addEventListener('submit', async e => {
     });
     if (!response.ok) throw new Error('Formspree вернул ошибку отправки.');
 
-    document.getElementById('hello').textContent = `Заявление от ${payload.name} принято. Желание: «${payload.wish}».`;
+    document.getElementById('hello').textContent = tr('helloDefault') + ' ' + payload.name + ' — ' + payload.wish;
     document.getElementById('score').textContent = payload.score;
     let verdict, verdictText;
     if (score >= 8) {
-      verdict = 'Una persona quasi perfetta';
-      verdictText = 'Таак. Подозрительно. Надеемся, это не тщательно подготовленная легенда.';
+      verdict = tr('verdict1');
+      verdictText = tr('verdictText1');
     } else if (score >= 5) {
-      verdict = 'Situazione sotto controllo';
-      verdictText = 'Нормалды. По крайней мере, так написано в официальной версии.';
+      verdict = tr('verdict2');
+      verdictText = tr('verdictText2');
     } else {
-      verdict = 'Serve un piccolo miracolo';
-      verdictText = 'Нуждается в небольшом чуде может зачет? Дiма, забыла? Комиссия тоже, но это не оправдание.';
+      verdict = tr('verdict3');
+      verdictText = tr('verdictText3');
     }
     document.getElementById('verdict').textContent = verdict;
     document.getElementById('verdictText').textContent = verdictText;
@@ -300,12 +327,13 @@ document.getElementById('requestForm').addEventListener('submit', async e => {
     document.getElementById('count').textContent = '0';
     updateProgress();
   } catch (error) {
-    alert('Не удалось отправить заявление. Проверь интернет и настроение, затем попробуй ещё раз.');
+    alert(tr('sendError'));
   } finally {
     submitButton.disabled = false;
     submitButton.textContent = originalText;
   }
 });
+applyLanguage(currentLang);
 </script>
 </body>
 </html>
